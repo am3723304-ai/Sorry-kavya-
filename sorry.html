@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Kavya 💙</title><link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet"><style>
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background: radial-gradient(circle at top,#fff1f6,#e6f0ff);
+  font-family:'Quicksand', sans-serif;
+}
+
+.wrapper{
+  max-width:480px;
+  margin:auto;
+  padding:20px 14px 90px 14px;
+}
+
+.glass{
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.72);
+  border:1px solid rgba(255,255,255,0.6);
+  border-radius:22px;
+  padding:20px;
+  margin-bottom:16px;
+  box-shadow:0 12px 30px rgba(0,0,0,.08);
+  animation: fade 1s ease;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+  font-family:'Dancing Script', cursive;
+  text-align:center;
+  color:#ff3d6b;
+  margin:6px 0 12px 0;
+  font-size:32px;
+}
+
+p{
+  line-height:1.75;
+  color:#1a1a1a;
+  font-size:15px;
+}
+
+.btn{
+  display:block;
+  width:fit-content;
+  margin:10px auto 4px auto;
+  background:linear-gradient(120deg,#ff5e7e,#ff2d5f);
+  color:white;
+  border:none;
+  padding:10px 18px;
+  border-radius:14px;
+  font-size:14px;
+}
+
+.hidden{display:none;}
+
+/* aesthetic elements */
+.bubble{
+  position:fixed;
+  bottom:-30px;
+  opacity:.6;
+  animation: rise 8s linear infinite;
+}
+
+@keyframes rise{
+  from{transform:translateY(0) scale(.8);}
+  to{transform:translateY(-120vh) scale(1.1);}
+}
+
+.note{
+  text-align:center;
+  font-size:12px;
+  opacity:.7;
+}
+</style></head><body><div class="wrapper"><!-- intro overlay --><div id="intro" class="glass" style="text-align:center;">
+  <h1 style="font-size:28px;">Kavya, this is for you 🤍</h1>
+  <p style="font-size:14px;">
+    Thoda sa dil se likha hai, dheere dheere padhna…
+  </p>
+  <button class="btn" onclick="start()">Open</button>
+</div><div id="main" style="display:none;"><div class="glass">
+  <h1>Sorry Kavya</h1>
+  <p>
+    Kavya, mujhe sach me afsos hai. Us din jo bhi hua, usme main asal me tha hi nahi.
+    Maine insta band kar diya tha aur meri ID mere dost ke paas thi.
+    Mujhe samajh hi nahi aa raha tha ki kya karu.
+  </p>
+</div><div class="glass">
+  <p>
+    Kuch time baad jab maine dobara insta khol ke dekha, tab mujhe kuch aisi cheeze dikhi
+    jo mujhe pata hi nahi thi. Maine apne dost se pucha, pehle usne mana kar diya,
+    par baad me usne sach bata diya.
+  </p>  <p>
+    Tab mujhe bohot bura laga ki tumhe wo sab sunna pada jo maine kaha hi nahi tha.
+    Dil se bol raha hu Kavya, tumhe aisa feel karwana mera irada kabhi nahi tha.
+  </p>
+</div><div class="glass">
+  <p>
+    Isliye aaj khud samne se maafi maang raha hu. Main bas sach batana chahta tha,
+    koi safai dene ke liye nahi.
+  </p><button class="btn" onclick="show()">ek baat aur</button>
+
+  <p id="msg" class="hidden">
+    Agar tum chaho to hum sab pehle jaisa to shayad na ho,
+    par kam se kam dobara dost to ban hi sakte hain.
+    Faisla tumhara hoga Kavya.
+  </p>
+</div><div class="note">made with feelings, not attitude</div></div> <!-- main end --></div><script>
+function start(){
+  document.getElementById('intro').style.display='none';
+  document.getElementById('main').style.display='block';
+}
+
+function show(){
+  document.getElementById('msg').classList.remove('hidden');
+}
+
+// soft bubbles
+setInterval(()=>{
+  const b=document.createElement('div');
+  b.className='bubble';
+  b.innerHTML=['❤','♡','✿'][Math.floor(Math.random()*3)];
+  b.style.left=Math.random()*100+'%';
+  b.style.fontSize=(16+Math.random()*18)+'px';
+  document.body.appendChild(b);
+  setTimeout(()=>b.remove(),8000);
+},900);
+</script></body>
+</html>
